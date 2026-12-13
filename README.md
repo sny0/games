@@ -2,6 +2,17 @@
 
 Browser game builds for GitHub Pages.
 
+## Crash Isle — ガツ掘り！トレジャー大陸 〜nocoの冒険〜
+
+**[ブラウザで遊ぶ](https://sny0.com/games/crash-isle/)**
+
+水色のネコ **noco** を操作して、地形を壊しながら宝を探す3Dアクションゲームです。
+氷のアーチはジャンプで飛び越えても、下からパンチで突き破ってもOK。
+雨が止まった大陸で3つの水脈を開き、守り獣ガランを探しましょう。
+
+PCではWASDで移動します。左クリックを長押しするとパンチを連打し、スペースキーを押し続けると上昇します。
+スマホのタッチ操作や、Xboxコントローラー、Proコン、Proコン2にも対応しています。
+
 ## Retro — こちら、電話交換局
 
 **[ブラウザで遊ぶ](https://sny0.com/games/retro/)**
@@ -16,4 +27,4 @@ Build metadata and file checksums: `retro/build-info.json`.
 Third-party notices: `retro/ThirdPartyNotices.txt`.
 
 Pages publishes the `main` branch root. The user site supplies the custom domain,
-so this repository does not set a separate CNAME. Game files are served from `retro/`.
+so this repository does not set a separate CNAME. Each game is served from its own directory.
