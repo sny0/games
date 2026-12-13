@@ -7,13 +7,16 @@
 <meta name="description" content="MAAI｜間合い。弱・強の2ボタンで戦う3D格闘ゲーム。13のステージでCPU戦、ふたり対戦、練習を遊べます。">
 <title>MAAI ｜ 間合い</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="game.css?v=2fe0f4c533a6">
+<link rel="stylesheet" href="game.css?v=1f5e415478c6">
 </head>
 <body>
 <main id="arcade">
   <header>
     <h1><img src="icon.svg" width="34" height="34" alt="">間合い <span>MAAI</span></h1>
     <nav aria-label="ゲームの設定">
+      <button id="pro2" data-ready="0" aria-controls="pro2-panel" aria-expanded="false" aria-label="Switch 2 プロコン接続" title="Switch 2 Pro コントローラーをUSB接続">
+        <svg viewBox="0 0 24 24"><path d="M12 19V4m-2 2 2-3 2 3M12 16l-6-4V9m6 4 6-4V7"/><circle cx="6" cy="8" r="1"/><circle cx="12" cy="20" r="1.5"/><path d="M17 5h2v2h-2z"/></svg><span>プロコン接続</span>
+      </button>
       <button id="guide" title="操作ガイド（Q）" aria-label="操作ガイド">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.7 2.5c-1 .6-1.7 1.1-1.7 2.5M12 17h.01"/></svg><span>操作ガイド</span>
       </button>
@@ -25,6 +28,15 @@
       </button>
       <button id="expand" title="全画面表示" aria-label="全画面表示"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
     </nav>
+    <section id="pro2-panel" aria-labelledby="pro2-title" hidden>
+      <div><strong id="pro2-title">Switch 2 Pro コントローラー</strong><button id="pro2-close" aria-label="接続案内を閉じる">×</button></div>
+      <p role="status" id="pro2-message"></p>
+      <div class="pro2-actions">
+        <button id="pro2-wake" hidden>USB入力を開始</button>
+        <button id="pro2-add" hidden>もう1台接続</button>
+        <button id="pro2-off" hidden>接続を解除</button>
+      </div>
+    </section>
   </header>
   <section id="cabinet" aria-label="ゲーム画面">
     <div class="display">
@@ -57,8 +69,9 @@
     <div id="credits"><a href="Godot-NOTICES.txt" target="_blank" rel="noopener">Godot</a> ／ <a href="OFL.txt" target="_blank" rel="noopener">Font</a></div>
   </footer>
 </main>
-<script>window.maaiConfig={"args": [], "canvasResizePolicy": 0, "ensureCrossOriginIsolationHeaders": false, "executable": "maai", "experimentalVK": false, "fileSizes": {"maai.pck": 3886816, "maai.wasm": 43699190}, "focusCanvas": true, "gdextensionLibs": []};window.maaiVersion='2fe0f4c533a6';</script>
-<script src="maai.js?v=2fe0f4c533a6"></script>
-<script src="app.js?v=2fe0f4c533a6"></script>
+<script>window.maaiConfig={"args": [], "canvasResizePolicy": 0, "ensureCrossOriginIsolationHeaders": false, "executable": "maai", "experimentalVK": false, "fileSizes": {"maai.pck": 3887392, "maai.wasm": 43699190}, "focusCanvas": true, "gdextensionLibs": []};window.maaiVersion='1f5e415478c6';</script>
+<script src="maai.js?v=1f5e415478c6"></script>
+<script src="pro2.js?v=1f5e415478c6"></script>
+<script src="app.js?v=1f5e415478c6"></script>
 </body>
 </html>

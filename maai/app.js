@@ -33,6 +33,105 @@
   const keys = new Set();
   const keyNames = {Space:' ',Escape:'Escape',Enter:'Enter'};
   const touchDevice = matchMedia('(pointer:coarse)');
+  const pro = el('pro2');
+  const panel = el('pro2-panel');
+  const wake = el('pro2-wake');
+  const add = el('pro2-add');
+  const off = el('pro2-off');
+  const savedUSB = 'maai.pro2';
+  let choosing = false;
+  const hub = new window.MaaiPro2Hub(navigator.hid, navigator.usb, () => {
+    syncPro();
+    updateUI();
+  });
+  if (hub.hid) window.maaiPro2 = hub;
+  pro.hidden = touchDevice.matches && !hub.hid;
+  function showPanel(visible) {
+    panel.hidden = !visible;
+    pro.setAttribute('aria-expanded',String(visible));
+  }
+  function syncPro(message = '', open = false) {
+    const ready = hub.slots.flatMap((s,i)=>s?.status === 2 ? [(i+1)+'P'] : []);
+    const active = hub.slots.filter(Boolean);
+    const silent = active.some(s=>s.status === 4);
+    const failed = active.some(s=>s.status === 5);
+    const starting = active.some(s=>s.status === 1);
+    const label = ready.length ? 'プロコン '+ready.join('・') : 'プロコン接続';
+    pro.dataset.ready = String(ready.length);
+    pro.querySelector('span').textContent = label;
+    pro.classList.toggle('waiting',silent || failed);
+    pro.setAttribute('aria-label','Switch 2 '+label);
+    pro.title = ready.length ? label+' 接続中（追加・解除）' : 'Switch 2 Pro コントローラーをUSB接続';
+    pro.disabled = wake.disabled = add.disabled = off.disabled = choosing;
+    wake.hidden = !silent || !hub.usb;
+    off.hidden = active.length === 0;
+    add.hidden = !hub.hid || starting || silent || (ready.length === 2);
+    add.textContent = failed || !active.length ? 'プロコンを選択' : 'もう1台接続';
+    if (!message) {
+      if (!hub.hid) message = 'USB接続にはPC版のChromeまたはEdgeを使い、HTTPSのゲームページを開いてください。';
+      else if (failed) message = 'プロコンを開けません。ほかのゲームや操作アプリを閉じて、選び直してください。';
+      else if (silent) message = hub.usb
+        ? 'まだ入力が届いていません。「USB入力を開始」を押し、先ほどと同じ Switch 2 Pro Controller を選んでください。'
+        : '入力の開始にはWebUSBが必要です。PC版のChromeまたはEdgeで開いてください。';
+      else if (starting) message = 'USBからの入力を確認しています…';
+      else if (ready.length) message = ready.join('・')+' に接続中。操作ガイドでボタンの反応を確認できます。';
+      else message = 'データ通信対応のUSBケーブルでPCにつなぎ、Switch 2 Pro Controller を選んでください。';
+    }
+    el('pro2-message').textContent = message;
+    showPanel(open || silent || failed);
+  }
+  async function choosePro(start) {
+    if (choosing) return;
+    if (!hub.hid) return syncPro('',true);
+    let message = '';
+    try {
+      choosing = true;
+      syncPro();
+      if (start) await hub.wake();
+      else if (await hub.choose()) {
+        try { localStorage.setItem(savedUSB,'on'); } catch {}
+      } else message = '接続をキャンセルしました。機器が表示されない場合はUSBケーブルを確認してください。';
+    } catch (e) {
+      message = e.name === 'NotFoundError' ? '機器が選ばれませんでした。USB接続を確認してもう一度お試しください。'
+        : '接続できませんでした。機器の許可を確認し、ほかのゲームを閉じてUSBケーブルを挿し直してください。';
+    } finally {
+      choosing = false;
+      syncPro(message,!!message);
+      focus();
+    }
+  }
+  pro.onclick = () => {
+    if (!panel.hidden) { showPanel(false); focus(); }
+    else if (hub.slots.some(Boolean)) syncPro('',true);
+    else choosePro(false);
+  };
+  add.onclick = () => choosePro(false);
+  wake.onclick = () => choosePro(true);
+  off.onclick = () => {
+    try { localStorage.removeItem(savedUSB); } catch {}
+    hub.stop();
+    showPanel(false);
+    focus();
+  };
+  el('pro2-close').onclick = () => { showPanel(false); focus(); };
+  document.addEventListener('pointerdown',e=>{
+    if (!panel.hidden && !panel.contains(e.target) && !pro.contains(e.target)) showPanel(false);
+  });
+  window.addEventListener('keydown',e=>{
+    if (e.key==='Escape' && !panel.hidden) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      showPanel(false);
+      focus();
+    }
+  },true);
+  window.addEventListener('blur',()=>hub.clearEdges());
+  window.addEventListener('focus',()=>hub.clearEdges());
+  window.addEventListener('pagehide',()=>hub.stop());
+  function restorePro() {
+    try { if (localStorage.getItem(savedUSB)==='on') hub.restore().catch(()=>{}); } catch {}
+  }
+  window.addEventListener('pageshow',e=>{ if (e.persisted) restorePro(); });
   let launched = false;
   let watch;
   function fail(message) {
@@ -108,6 +207,11 @@
       ? (battle ? '後ろでガード　同方向を2回でステップ　↓↘→ ＋ 弱で必殺、満タン時は ＋ 強で超必殺' : '方向パッドで選択して「決定」を押してください')
       : (battle ? '<kbd>W A S D</kbd> 移動 <kbd>F</kbd> 弱 <kbd>G</kbd> 強 <kbd>F + G</kbd> 投げ <kbd>S → D → F</kbd> 必殺 <kbd>S → D → G</kbd> 超必殺 <kbd>Space</kbd> ポーズ'
         : '<kbd>↑ ↓ ← →</kbd> 選択 <kbd>Enter</kbd> 決定 <kbd>Esc</kbd> 戻る');
+    if (pro.dataset.ready !== '0' && !hasPad) {
+      el('instructions').innerHTML = screen==='help' ? '<kbd>B</kbd> ガイドを閉じる' : battle
+        ? '<kbd>B</kbd> 弱 <kbd>A</kbd> 強 <kbd>ZR</kbd> 投げ <kbd>↓ → B</kbd> 必殺 <kbd>↓ → A</kbd> 超必殺 <kbd>＋</kbd> ポーズ'
+        : '<kbd>十字キー / 左スティック</kbd> 選択 <kbd>A</kbd> 決定 <kbd>B</kbd> 戻る';
+    }
     if (!hasPad && (battle || screen==='pause' || screen==='settings')) el('instructions').append(meter);
     if (screen && !launched) {
       launched = true;
@@ -206,5 +310,6 @@
       fail('読み込みに失敗しました。通信環境を確認して再度お試しください。');
     }
   }
+  restorePro();
   boot();
 })();
