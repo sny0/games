@@ -20,6 +20,7 @@
   }
   trainingPreference('Guard',4);
   trainingPreference('Reversal',8);
+  trainingPreference('Wakeup',8);
   try {
     canvas.dataset.frameMeter = localStorage.getItem(preference)==='off' ? 'off' : 'on';
   } catch { canvas.dataset.frameMeter = 'on'; }
