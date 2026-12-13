@@ -30,6 +30,9 @@ progress::-moz-progress-bar{background:var(--gold)}
 #retry{background:var(--gold);color:#101827}
 footer{height:54px;color:var(--muted);font-size:13px;position:relative;gap:8px}
 #instructions{gap:8px;flex-wrap:wrap}
+#frame-meter{height:30px;padding:0 7px;gap:6px;margin-left:5px;font-size:inherit;border-color:#455e79}
+#frame-meter b{width:2em;font:700 12px system-ui}
+#frame-meter:hover{border-color:var(--gold)}
 kbd{border-radius:3px;background:#203043;color:#f3f5f9;box-shadow:inset 0 -2px #45566b;padding:2px 7px;min-width:22px;font:700 12px/1.5 system-ui,sans-serif;white-space:nowrap;text-align:center}
 kbd:not(:first-child){margin-left:10px}
 #credits{font:500 12px/1.5 system-ui;color:#73859a;white-space:nowrap}
