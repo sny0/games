@@ -1,0 +1,106 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--red:#ff5b3c;--gold:#ffd176;--muted:#aabbcd;--line:#314154;--safe:max(12px,env(safe-area-inset-left),env(safe-area-inset-right))}
+body{margin:0;background:#07101c;color:#fff6e7;font:600 14px/1.45 system-ui,'Yu Gothic UI',sans-serif}
+#arcade{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 29%,#1a2e45,transparent 74%),repeating-linear-gradient(118deg,#12233826 0 1px,transparent 1px 22px);--width:min(calc(100vw - 36px),calc((100dvh - 118px) * 16 / 9),1560px)}
+header,footer,#cabinet{width:var(--width)}
+header,footer,nav,h1,#instructions{display:flex;align-items:center}
+header,footer{justify-content:space-between}
+header{height:60px;gap:8px}
+h1{gap:10px;letter-spacing:.18em;font-size:17px;margin:0;white-space:nowrap}
+h1 span{font:italic 800 14px/1 Arial,sans-serif;color:var(--muted);letter-spacing:.08em;border-left:1px solid #41536b;padding-left:14px}
+nav{gap:6px}
+button{display:flex;align-items:center;justify-content:center;gap:7px;padding:0 10px;height:38px;min-width:38px;background:transparent;border:1px solid transparent;color:#d3dfec;font:inherit;font-size:13px;letter-spacing:.02em;border-radius:6px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button[hidden],[hidden]{display:none!important}
+button:focus-visible{outline:2px solid var(--gold)}
+button:disabled{opacity:.4;cursor:default}
+@media (hover:hover){button:hover{background:#213248;color:#fff}}
+button:active,button[aria-pressed=true]{color:var(--gold);background:#222e40}
+button svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#mute,#sound.off #waves{display:none}
+#sound.off #mute{display:block}
+.display{position:relative;isolation:isolate;box-shadow:0 0 0 1px #425265,0 18px 55px #01060a65;background:#0b1624;aspect-ratio:16/9}
+#canvas{width:100%;height:100%;display:block;outline:0;touch-action:none;user-select:none}
+#loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:clamp(8px,2vw,24px);background:radial-gradient(circle at 50% 54%,#1b324b,#0b1725 70%);text-align:center}
+#loading strong{font:1000 italic clamp(50px,9vw,144px)/1 "Arial Black",Arial,sans-serif;color:#fff7e6;letter-spacing:-.045em;text-shadow:-.035em .052em var(--red);transform:skewX(-6deg)}
+#progress{width:35%;max-width:320px;height:5px;border:0;appearance:none;border-radius:0;background:#314157}
+progress::-webkit-progress-bar{background:#314157}
+progress::-webkit-progress-value{background:var(--gold)}
+progress::-moz-progress-bar{background:var(--gold)}
+#status{font-size:clamp(11px,1.3vw,16px);letter-spacing:.09em;padding:0 6%;color:#cee1f4}
+#retry{background:var(--gold);color:#101827}
+footer{height:54px;color:var(--muted);font-size:13px;position:relative;gap:8px}
+#instructions{gap:8px;flex-wrap:wrap}
+kbd{border-radius:3px;background:#203043;color:#f3f5f9;box-shadow:inset 0 -2px #45566b;padding:2px 7px;min-width:22px;font:700 12px/1.5 system-ui,sans-serif;white-space:nowrap;text-align:center}
+kbd:not(:first-child){margin-left:10px}
+#credits{font:500 12px/1.5 system-ui;color:#73859a;white-space:nowrap}
+a{color:var(--muted);text-decoration:none}
+a:hover{color:var(--gold);text-decoration:underline}
+#controls{display:none}
+#arcade.pad{--width:min(calc(100vw - 32px),calc((100dvh - 290px) * 16 / 9),1280px)}
+.pad #controls{--stick:clamp(128px,36vw,158px);display:flex;align-items:center;justify-content:space-between;gap:5px;margin:18px auto 4px;width:100%;max-width:880px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#stick{width:var(--stick);height:var(--stick);position:relative;flex:none;cursor:pointer;border-radius:50%;background:#101e2c;border:1px solid var(--line)}
+#stick span,#stick i{display:grid;position:absolute;width:34%;height:34%;place-items:center;background:#344b63;color:#dfe8ef;border-radius:18%;font-size:18px;box-shadow:inset 0 -3px #223448}
+#stick i{inset:33%;background:#253b53;box-shadow:inset 0 0 0 8px #344b63;border-radius:24%}
+#stick span:nth-child(1){top:1%;left:33%}
+#stick span:nth-child(2){bottom:1%;left:33%}
+#stick span:nth-child(3){left:1%;top:33%}
+#stick span:nth-child(4){right:1%;top:33%}
+#stick span.down{color:#172333;background:var(--gold)}
+.utility{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px}
+.utility button{font-size:12px;border-color:#455e79;padding:0 5px;background:#142337;min-width:44px;height:40px}
+#pause{font:900 18px/1 sans-serif}
+.buttons{width:var(--stick);height:var(--stick);position:relative;flex:none}
+.buttons button{position:absolute;width:48%;height:48%;background:#324860;border:1px solid #617999;box-shadow:inset 0 -5px #0003,0 3px 8px #0004;border-radius:50%;font-size:clamp(15px,4vw,20px);color:white;padding:0}
+#strong{right:0;bottom:31%;color:#211a12;background:var(--gold);border-color:#ffd784}
+#weak{left:0;bottom:9%}
+#throw{display:none;left:3%;top:1%;width:39%;height:39%;font-size:14px}
+.battle #strong{background:var(--red);color:white;border-color:#ff8c74}
+.battle #weak{background:#2087d6;border-color:#67baff}
+.battle #throw{display:flex}
+#controls button.down{transform:translateY(3px);filter:brightness(1.25);box-shadow:inset 0 2px 5px #0004}
+#arcade:fullscreen,#arcade.expanded{background:#030810;width:100%;height:100dvh;position:fixed;inset:0;z-index:8;--width:min(100vw,calc(100dvh * 16 / 9))}
+#arcade:is(:fullscreen,.expanded) footer,#arcade:is(:fullscreen,.expanded) h1,#arcade:is(:fullscreen,.expanded) nav button:not(#expand){display:none}
+#arcade:is(:fullscreen,.expanded) header{position:absolute;z-index:3;right:6px;top:5px;width:auto;height:auto}
+#arcade:is(:fullscreen,.expanded) #expand{opacity:.28;background:#07101c}
+#arcade:is(:fullscreen,.expanded) #expand:hover{opacity:1}
+#arcade.pad:is(:fullscreen,.expanded){--width:min(100vw,calc((100dvh - 180px) * 16 / 9))}
+@media(max-width:780px),(max-height:575px){
+  h1 span,nav span{display:none}
+  nav{gap:0}
+  nav button{padding:0 9px}
+  header{height:52px}
+  footer{font-size:11px;min-height:40px;height:auto;padding:10px 0}
+  #arcade{--width:min(calc(100vw - 20px),calc((100dvh - 96px) * 16 / 9))}
+  #arcade.pad{--width:calc(100vw - 16px)}
+  #instructions{gap:5px}
+  #instructions kbd{font-size:11px;padding:1px 5px;margin-left:2px}
+  #credits{display:none}
+}
+@media(max-width:580px) and (orientation:portrait){
+  #arcade{justify-content:flex-start;padding-top:max(4px,env(safe-area-inset-top))}
+  #arcade.pad:not(:fullscreen):not(.expanded){padding-top:max(4px,env(safe-area-inset-top),calc((100dvh - 124vw) * .27))}
+  #arcade.pad:not(:fullscreen):not(.expanded)::after{content:'横向きにすると画面の左右にボタンを配置します';color:var(--muted);font-size:11px;font-weight:500;letter-spacing:.03em}
+  #arcade.pad #cabinet{width:100%}
+  #arcade.pad #controls{padding:0 6px;margin-top:27px;--stick:min(36vw,166px)}
+  .pad footer{justify-content:center}
+  #arcade.pad:is(:fullscreen,.expanded){justify-content:center}
+  #credits{display:none}
+  #skip{font-size:10px}
+}
+@media(orientation:landscape) and (max-height:625px), (orientation:landscape) and (pointer:coarse) and (max-width:1240px){
+  #arcade.pad,#arcade.pad:is(:fullscreen,.expanded){--rail:clamp(98px,16vw,168px);--width:min(calc(100vw - 2 * var(--rail) - 2 * var(--safe)),calc((100dvh - 6px) * 16 / 9))}
+  .pad #controls{display:contents;--stick:var(--rail)}
+  .pad #stick,.pad .buttons,.pad .utility,.pad header{position:fixed;z-index:2;touch-action:none;user-select:none}
+  .pad #stick,.pad .buttons{top:58%;transform:translateY(-50%)}
+  .pad #stick{left:var(--safe)}
+  .pad .buttons{right:var(--safe)}
+  .pad .buttons button{font-size:15px}
+  .pad h1,.pad footer,.pad header span{display:none}
+  #arcade.pad header,#arcade.pad:is(:fullscreen,.expanded) header{top:4px;right:var(--safe);width:var(--rail);height:38px}
+  .pad header nav{width:100%;justify-content:space-evenly;gap:0}
+  .pad header button{min-width:0;padding:0 3px}
+  .pad header svg{width:18px;height:18px}
+  .pad .utility{top:7px;left:var(--safe);width:var(--rail);flex-direction:row;gap:3px}
+  .pad .utility button{font-size:11px;min-width:32px;height:35px}
+  #arcade.pad:is(:fullscreen,.expanded) #expand{opacity:.9}
+}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#09131f">
+<meta name="description" content="MAAI｜間合い。弱・強の2ボタンで戦う3D格闘ゲーム。13のステージでCPU戦、ふたり対戦、練習を遊べます。">
+<title>MAAI ｜ 間合い</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="game.css?v=c5868d980766">
+</head>
+<body>
+<main id="arcade">
+  <header>
+    <h1><img src="icon.svg" width="34" height="34" alt="">間合い <span>MAAI</span></h1>
+    <nav aria-label="ゲームの設定">
+      <button id="guide" title="操作ガイド（Q）" aria-label="操作ガイド">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.7 2.5c-1 .6-1.7 1.1-1.7 2.5M12 17h.01"/></svg><span>操作ガイド</span>
+      </button>
+      <button id="pad" title="画面ボタンを切り替える" aria-label="画面ボタン" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><path d="M8 5h8c3 0 4 1 5 6l1 6c0 3-3 4-5 1l-2-3H9l-2 3c-2 3-5 2-5-1l1-6c1-5 2-6 5-6zM6 10h4M8 8v4M16 11h.1M18 9h.1"/></svg><span>画面ボタン</span>
+      </button>
+      <button id="sound" title="音の切り替え（M）" aria-label="音を消す">
+        <svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z"/><path id="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path id="mute" d="m16 9 6 6m-6 0 6-6"/></svg>
+      </button>
+      <button id="expand" title="全画面表示" aria-label="全画面表示"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+    </nav>
+  </header>
+  <section id="cabinet" aria-label="ゲーム画面">
+    <div class="display">
+      <canvas width="1280" height="720" id="canvas" tabindex="0" aria-label="間合い。矢印で選択、Enterで決定、Escで戻る、Qで操作ガイド"></canvas>
+      <div id="loading" role="status">
+        <strong>MAAI</strong>
+        <progress id="progress" max="100" value="0" aria-label="ゲーム読み込み"></progress>
+        <div id="status">ゲームを読み込んでいます</div>
+        <button id="retry" hidden>再読み込み</button>
+      </div>
+    </div>
+    <div id="controls" aria-label="タッチ操作">
+      <div id="stick" aria-label="方向パッド">
+        <span data-direction="KeyW">▲</span><span data-direction="KeyS">▼</span>
+        <span data-direction="KeyA">◀</span><span data-direction="KeyD">▶</span><i></i>
+      </div>
+      <div class="utility">
+        <button id="pause" data-code="Space" aria-label="ポーズ">Ⅱ</button>
+        <button id="skip" data-code="Enter">スキップ</button>
+      </div>
+      <div class="buttons">
+        <button id="throw" data-code="KeyF KeyG">投げ</button>
+        <button id="weak" data-code="Escape">戻る</button>
+        <button id="strong" data-code="Enter">決定</button>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div id="instructions"><kbd>↑ ↓ ← →</kbd> 選択 <kbd>Enter</kbd> 決定 <kbd>Esc</kbd> 戻る</div>
+    <div id="credits"><a href="Godot-NOTICES.txt" target="_blank" rel="noopener">Godot</a> ／ <a href="OFL.txt" target="_blank" rel="noopener">Font</a></div>
+  </footer>
+</main>
+<script>window.maaiConfig={"args": [], "canvasResizePolicy": 0, "ensureCrossOriginIsolationHeaders": false, "executable": "maai", "experimentalVK": false, "fileSizes": {"maai.pck": 3501248, "maai.wasm": 43699190}, "focusCanvas": true, "gdextensionLibs": []};window.maaiVersion='c5868d980766';</script>
+<script src="maai.js?v=c5868d980766"></script>
+<script src="app.js?v=c5868d980766"></script>
+</body>
+</html>
