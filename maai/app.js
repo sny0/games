@@ -19,8 +19,8 @@
     }).observe(canvas,{attributes:true,attributeFilter:[attr]});
   }
   trainingPreference('Guard',4);
-  trainingPreference('Reversal',8);
-  trainingPreference('Wakeup',8);
+  trainingPreference('Reversal',9);
+  trainingPreference('Wakeup',9);
   try {
     canvas.dataset.frameMeter = localStorage.getItem(preference)==='off' ? 'off' : 'on';
   } catch { canvas.dataset.frameMeter = 'on'; }
@@ -193,6 +193,10 @@
   }
   function updateUI() {
     const screen = canvas.dataset.screen;
+    const facingLeft = canvas.dataset.facing === 'left';
+    const forward = facingLeft ? '←' : '→';
+    const frontKey = facingLeft ? 'A' : 'D';
+    const backKey = facingLeft ? 'D' : 'A';
     const battle = screen === 'battle';
     const muted = canvas.dataset.muted === 'yes';
     const hasPad = arcade.classList.contains('pad');
@@ -207,17 +211,17 @@
     el('guide').disabled = !['title','select','battle','pause','help'].includes(screen);
     el('skip').hidden = el('pause').hidden = !battle;
     el('instructions').innerHTML = screen==='help' ? (hasPad ? '「閉じる」でゲームに戻ります' : '<kbd>Q</kbd> ガイドを閉じる') : hasPad
-      ? (battle ? '後ろでガード　同方向を2回でステップ　↓↘→ ＋ 弱で必殺、満タン時は ＋ 強で超必殺' : '方向パッドで選択して「決定」を押してください')
-      : (battle ? '<kbd>W A S D</kbd> 移動 <kbd>F</kbd> 弱 <kbd>G</kbd> 強 <kbd>F + G</kbd> 投げ <kbd>S → D → F</kbd> 必殺 <kbd>S → D → G</kbd> 超必殺 <kbd>Space</kbd> ポーズ'
+      ? (battle ? '後ろでガード　後ろ＋投げで左右入替　↓ '+forward+' ＋ 弱で必殺、満タン時は ＋ 強で超必殺' : '方向パッドで選択して「決定」を押してください')
+      : (battle ? '<kbd>W A S D</kbd> 移動 <kbd>F</kbd> 弱 <kbd>G</kbd> 強 <kbd>F + G</kbd> 投げ <kbd>'+backKey+' + F + G</kbd> 後ろ投げ <kbd>S → '+frontKey+' ＋ F / G</kbd> 必殺 / 超必殺 <kbd>Space</kbd> ポーズ'
         : '<kbd>↑ ↓ ← →</kbd> 選択 <kbd>Enter</kbd> 決定 <kbd>Esc</kbd> 戻る');
     const seats = (canvas.dataset.pads || 'none,none').split(',');
     if (seats[0]==='pro' && !hasPad) {
       el('instructions').innerHTML = screen==='help' ? '<kbd>B</kbd> ガイドを閉じる' : battle
-        ? '<kbd>B</kbd> 弱 <kbd>A</kbd> 強 <kbd>ZR</kbd> 投げ <kbd>↓ → B</kbd> 必殺 <kbd>↓ → A</kbd> 超必殺 <kbd>＋</kbd> ポーズ'
+        ? '<kbd>B</kbd> 弱 <kbd>A</kbd> 強 <kbd>ZR</kbd> 投げ <kbd>後ろ ＋ ZR</kbd> 後ろ投げ <kbd>↓ '+forward+' ＋ B / A</kbd> 必殺 / 超必殺 <kbd>＋</kbd> ポーズ'
         : '<kbd>十字キー / 左スティック</kbd> 選択 <kbd>A</kbd> 決定 <kbd>B</kbd> 戻る';
     } else if (seats[0]==='pad' && !hasPad) {
       el('instructions').innerHTML = battle
-        ? '<kbd>下ボタン</kbd> 弱 <kbd>右ボタン</kbd> 強 <kbd>同時押し</kbd> 投げ <kbd>START</kbd> ポーズ'
+        ? '<kbd>下ボタン</kbd> 弱 <kbd>右ボタン</kbd> 強 <kbd>同時押し</kbd> 投げ <kbd>後ろ ＋ 同時押し</kbd> 後ろ投げ <kbd>START</kbd> ポーズ'
         : '<kbd>十字キー / 左スティック</kbd> 選択 <kbd>右ボタン</kbd> 決定 <kbd>下ボタン</kbd> 戻る';
     }
     if (!hasPad && seats.includes('pro') && seats.includes('pad')) {
@@ -226,7 +230,7 @@
         const hint = battle ? (proPad?'B 弱・A 強・ZR 投げ':'下ボタン 弱・右ボタン 強・同時押し 投げ')
           : (proPad?'A 決定・B 戻る':'右ボタン 決定・下ボタン 戻る');
         return '<kbd>'+(i+1)+'P '+(proPad?'プロコン':'汎用パッド')+'</kbd> '+hint;
-      }).join('　');
+      }).join('　') + (battle ? '　後ろ＋投げで左右入替' : '');
     }
     if (!hasPad && (battle || screen==='pause' || screen==='settings')) el('instructions').append(meter);
     if (screen && !launched) {
@@ -238,7 +242,7 @@
       }));
     }
   }
-  new MutationObserver(updateUI).observe(canvas,{attributes:true,attributeFilter:['data-screen','data-muted']});
+  new MutationObserver(updateUI).observe(canvas,{attributes:true,attributeFilter:['data-screen','data-muted','data-facing']});
   new MutationObserver(()=>{
     syncPro('', !panel.hidden && hub.slots.some(Boolean));
     updateUI();
