@@ -3,6 +3,15 @@
   const el = id => document.getElementById(id);
   const canvas = el('canvas');
   const arcade = el('arcade');
+  const preference = 'maai.frameMeter';
+  // Persist only this display option. A browser that blocks storage still
+  // supports the in-game switch for the current session.
+  try {
+    canvas.dataset.frameMeter = localStorage.getItem(preference)==='off' ? 'off' : 'on';
+  } catch { canvas.dataset.frameMeter = 'on'; }
+  new MutationObserver(() => {
+    try { localStorage.setItem(preference,canvas.dataset.frameMeter); } catch {}
+  }).observe(canvas,{attributes:true,attributeFilter:['data-frame-meter']});
   const focus = () => canvas.focus({preventScroll:true});
   const pointers = new Map();
   const keys = new Set();
@@ -67,7 +76,7 @@
     el('skip').hidden = el('pause').hidden = !battle;
     el('instructions').innerHTML = screen==='help' ? (hasPad ? '「閉じる」でゲームに戻ります' : '<kbd>Q</kbd> ガイドを閉じる') : hasPad
       ? (battle ? '後ろでガード　同方向を2回でステップ　↓↘→ ＋ 弱で必殺、満タン時は ＋ 強で超必殺' : '方向パッドで選択して「決定」を押してください')
-      : (battle ? '<kbd>W A S D</kbd> 移動 <kbd>F</kbd> 弱 <kbd>G</kbd> 強 <kbd>F + G</kbd> 投げ <kbd>S → D → F</kbd> 必殺 <kbd>S → D → G</kbd> 超必殺 <kbd>Space</kbd> ポーズ'
+      : (battle ? '<kbd>W A S D</kbd> 移動 <kbd>F</kbd> 弱 <kbd>G</kbd> 強 <kbd>F + G</kbd> 投げ <kbd>S → D → F</kbd> 必殺 <kbd>S → D → G</kbd> 超必殺 <kbd>J</kbd> メーター <kbd>Space</kbd> ポーズ'
         : '<kbd>↑ ↓ ← →</kbd> 選択 <kbd>Enter</kbd> 決定 <kbd>Esc</kbd> 戻る');
     if (screen && !launched) {
       launched = true;
