@@ -52,6 +52,9 @@
   }
   function syncPro(message = '', open = false) {
     const ready = hub.slots.flatMap((s,i)=>s?.status === 2 ? [(i+1)+'P'] : []);
+    // USB slots and player numbers differ when a generic pad joined first.
+    const seats = (canvas.dataset.pads || '').split(',').flatMap((type,i)=>type==='pro'?[(i+1)+'P']:[]);
+    if (seats.length === ready.length) ready.splice(0,ready.length,...seats);
     const active = hub.slots.filter(Boolean);
     const silent = active.some(s=>s.status === 4);
     const failed = active.some(s=>s.status === 5);
@@ -74,7 +77,7 @@
         ? 'まだ入力が届いていません。「USB入力を開始」を押し、先ほどと同じ Switch 2 Pro Controller を選んでください。'
         : '入力の開始にはWebUSBが必要です。PC版のChromeまたはEdgeで開いてください。';
       else if (starting) message = 'USBからの入力を確認しています…';
-      else if (ready.length) message = ready.join('・')+' に接続中。操作ガイドでボタンの反応を確認できます。';
+      else if (ready.length) message = ready.join('・')+' に接続中。'+(ready.length===1 && !canvas.dataset.pads?.includes('pad') ? 'もう1台のプロコンを選ぶか、汎用パッドのボタンを押すと、ふたり対戦で使えます。' : '操作ガイドで各パッドの反応を確認できます。');
       else message = 'データ通信対応のUSBケーブルでPCにつなぎ、Switch 2 Pro Controller を選んでください。';
     }
     el('pro2-message').textContent = message;
@@ -207,10 +210,23 @@
       ? (battle ? '後ろでガード　同方向を2回でステップ　↓↘→ ＋ 弱で必殺、満タン時は ＋ 強で超必殺' : '方向パッドで選択して「決定」を押してください')
       : (battle ? '<kbd>W A S D</kbd> 移動 <kbd>F</kbd> 弱 <kbd>G</kbd> 強 <kbd>F + G</kbd> 投げ <kbd>S → D → F</kbd> 必殺 <kbd>S → D → G</kbd> 超必殺 <kbd>Space</kbd> ポーズ'
         : '<kbd>↑ ↓ ← →</kbd> 選択 <kbd>Enter</kbd> 決定 <kbd>Esc</kbd> 戻る');
-    if (pro.dataset.ready !== '0' && !hasPad) {
+    const seats = (canvas.dataset.pads || 'none,none').split(',');
+    if (seats[0]==='pro' && !hasPad) {
       el('instructions').innerHTML = screen==='help' ? '<kbd>B</kbd> ガイドを閉じる' : battle
         ? '<kbd>B</kbd> 弱 <kbd>A</kbd> 強 <kbd>ZR</kbd> 投げ <kbd>↓ → B</kbd> 必殺 <kbd>↓ → A</kbd> 超必殺 <kbd>＋</kbd> ポーズ'
         : '<kbd>十字キー / 左スティック</kbd> 選択 <kbd>A</kbd> 決定 <kbd>B</kbd> 戻る';
+    } else if (seats[0]==='pad' && !hasPad) {
+      el('instructions').innerHTML = battle
+        ? '<kbd>下ボタン</kbd> 弱 <kbd>右ボタン</kbd> 強 <kbd>同時押し</kbd> 投げ <kbd>START</kbd> ポーズ'
+        : '<kbd>十字キー / 左スティック</kbd> 選択 <kbd>右ボタン</kbd> 決定 <kbd>下ボタン</kbd> 戻る';
+    }
+    if (!hasPad && seats.includes('pro') && seats.includes('pad')) {
+      el('instructions').innerHTML = seats.map((type,i)=>{
+        const proPad = type==='pro';
+        const hint = battle ? (proPad?'B 弱・A 強・ZR 投げ':'下ボタン 弱・右ボタン 強・同時押し 投げ')
+          : (proPad?'A 決定・B 戻る':'右ボタン 決定・下ボタン 戻る');
+        return '<kbd>'+(i+1)+'P '+(proPad?'プロコン':'汎用パッド')+'</kbd> '+hint;
+      }).join('　');
     }
     if (!hasPad && (battle || screen==='pause' || screen==='settings')) el('instructions').append(meter);
     if (screen && !launched) {
@@ -223,6 +239,10 @@
     }
   }
   new MutationObserver(updateUI).observe(canvas,{attributes:true,attributeFilter:['data-screen','data-muted']});
+  new MutationObserver(()=>{
+    syncPro('', !panel.hidden && hub.slots.some(Boolean));
+    updateUI();
+  }).observe(canvas,{attributes:true,attributeFilter:['data-pads']});
   controls(touchDevice.matches);
   el('guide').onclick = () => tap('KeyQ');
   el('sound').onclick = () => tap('KeyM');
