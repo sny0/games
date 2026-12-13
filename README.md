@@ -4,7 +4,9 @@ Browser game builds for GitHub Pages.
 
 ## Crash Isle — ガツ掘り！トレジャー大陸 〜nocoの冒険〜
 
-**[ブラウザで遊ぶ](https://sny0.com/games/crash-isle/)**
+**[ブラウザで遊ぶ](https://sny0.com/games/crash-isle/)**　**[▶ PVを見る（30秒）](https://sny0.com/games/crash-isle/noco-pv.mp4)**
+
+<a href="https://sny0.com/games/crash-isle/noco-pv.mp4"><img src="crash-isle/noco-pv.jpg" width="640" alt="ガツ掘り！トレジャー大陸のPVを見る（30秒）"></a>
 
 水色のネコ **noco** を操作して、地形を壊しながら宝を探す3Dアクションゲームです。
 氷のアーチはジャンプで飛び越えても、下からパンチで突き破ってもOK。
