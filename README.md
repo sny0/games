@@ -15,6 +15,19 @@ Browser game builds for GitHub Pages.
 PCではWASDで移動します。左クリックを長押しするとパンチを連打し、スペースキーを押し続けると上昇します。
 スマホのタッチ操作や、Xboxコントローラー、Proコン、Proコン2にも対応しています。
 
+## MAAI — 間合い
+
+**[ブラウザで遊ぶ](https://sny0.com/games/maai/)**　**[▶ PVを見る（30秒）](https://sny0.com/games/maai/maai-pv.mp4)**
+
+<a href="https://sny0.com/games/maai/maai-pv.mp4"><img src="maai/maai-pv.png" width="640" alt="MAAI — 間合いのPVを見る（30秒）"></a>
+
+弱・強の2ボタンで遊べる対戦格闘ゲームです。4人のファイターが13のステージで激突します。
+一歩引いて相手の大足をかわしたら、踏み込んでストレート。画面端に追い込まれたら、後ろ投げで位置を入れ替えましょう。
+
+PCではWASDで移動、Fで弱攻撃、Gで強攻撃、FとGの同時押しで投げます。
+CPU戦や練習のほか、1台のPCにパッドを2台つないで「ふたり対戦」も楽しめます。
+スマホのタッチ操作や、USB接続のNintendo Switch 2 Proコントローラーにも対応しています。
+
 ## Retro — こちら、電話交換局
 
 **[ブラウザで遊ぶ](https://sny0.com/games/retro/)**
