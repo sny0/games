@@ -4,17 +4,25 @@
   const canvas = el('canvas');
   const arcade = el('arcade');
   const preference = 'maai.frameMeter';
-  const guardPreference = 'maai.trainingGuard';
-  // The game still supports both switches if browser storage is blocked.
-  canvas.dataset.trainingGuard = '0';
+  // Keep the controls usable even if browser storage is blocked.
+  function trainingPreference(name, count) {
+    const key = 'maai.training' + name;
+    const attr = 'data-training-' + name.toLowerCase();
+    let value = '0';
+    try {
+      const saved = localStorage.getItem(key);
+      if (/^\d$/.test(saved) && Number(saved)<count) value = saved;
+    } catch {}
+    canvas.setAttribute(attr,value);
+    new MutationObserver(() => {
+      try { localStorage.setItem(key,canvas.getAttribute(attr)); } catch {}
+    }).observe(canvas,{attributes:true,attributeFilter:[attr]});
+  }
+  trainingPreference('Guard',4);
+  trainingPreference('Reversal',8);
   try {
     canvas.dataset.frameMeter = localStorage.getItem(preference)==='off' ? 'off' : 'on';
-    const saved = localStorage.getItem(guardPreference);
-    if (/^[0-3]$/.test(saved)) canvas.dataset.trainingGuard = saved;
   } catch { canvas.dataset.frameMeter = 'on'; }
-  new MutationObserver(() => {
-    try { localStorage.setItem(guardPreference,canvas.dataset.trainingGuard); } catch {}
-  }).observe(canvas,{attributes:true,attributeFilter:['data-training-guard']});
   new MutationObserver(() => {
     try { localStorage.setItem(preference,canvas.dataset.frameMeter); } catch {}
     syncMeter();
