@@ -54,13 +54,15 @@ function fit(){
 }
 fit(); new ResizeObserver(fit).observe(safe);
 const q=window.nightInput=[];
-function push(type,x=0,y=0) {
- if(type===2 && q.length && q[q.length-1][0]===2)q.pop();
- if(q.length<64)q.push([type,x,y]);
+function push(type,x=0,y=0,stamp=performance.now()) {
+ // Keep the first move over the flick threshold, even on a slow frame.
+ // Reserve space for up and cancel under high-frequency pointer input.
+ if(type===2 && q.length>=59)return;
+ if(q.length<64)q.push([type,x,y,stamp]);
 }
 function point(e,kind){
  const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
- push(kind,turned?y:x,turned?1-x:y);
+ push(kind,turned?y:x,turned?1-x:y,e.timeStamp);
 }
 canvas.onpointerdown=e=>{
  e.preventDefault(); if(pointer!==null||e.button!==0)return;
@@ -74,8 +76,8 @@ function pause(){pointer=null;q.length=0;push(5)}
 window.addEventListener('blur',pause);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 const keys={Space:6,Escape:8,KeyP:8,ArrowRight:9,ArrowUp:10,ArrowLeft:11,ArrowDown:12,Enter:13};
-document.addEventListener('keydown',e=>{if(keys[e.code]){e.preventDefault();if(!e.repeat)push(keys[e.code])}});
-document.addEventListener('keyup',e=>{if(e.code==='Space')push(7)});
+document.addEventListener('keydown',e=>{if(keys[e.code]){e.preventDefault();if(!e.repeat)push(keys[e.code],0,0,e.timeStamp)}});
+document.addEventListener('keyup',e=>{if(e.code==='Space')push(7,0,0,e.timeStamp)});
 el('full').onclick=async()=>{
  try {
   if(document.fullscreenElement)await document.exitFullscreen();
@@ -91,14 +93,14 @@ window.nightReady=()=>{
  el('full').hidden=!document.fullscreenEnabled;
 };
 </script>
-<script src="Build/60b0d4b7b97ede3078573803a11b6037.loader.js" onerror="fail('loader')"></script>
+<script src="Build/689a9013655c9f97dad6b5257f4d3d51.loader.js" onerror="fail('loader')"></script>
 <script>
 if(typeof createUnityInstance==='function'){
  const config={
-  dataUrl:"Build/763375f043baf919fb3758f0b76fb2c5.data.unityweb",
-  frameworkUrl:"Build/34e5ab4aff02d523f56a0c09497d1180.framework.js.unityweb",
-  codeUrl:"Build/b00fd9cd75e950d85a53424ba71eb1b0.wasm.unityweb",
-  streamingAssetsUrl:"StreamingAssets",companyName:"sny0",productName:"Parry and Slash",productVersion:"0.4.0",
+  dataUrl:"Build/3fe8a0a8b02525193a723518c62f48bf.data.unityweb",
+  frameworkUrl:"Build/a87b99e984afa88e1f49e8158b8b449a.framework.js.unityweb",
+  codeUrl:"Build/87b57a23ecd79621c4169a4c90ea513d.wasm.unityweb",
+  streamingAssetsUrl:"StreamingAssets",companyName:"sny0",productName:"Parry and Slash",productVersion:"0.5.0",
   matchWebGLToCanvasSize:false,
   showBanner:(msg,type)=>type==='error'?fail(msg):console.warn(msg)
  };
